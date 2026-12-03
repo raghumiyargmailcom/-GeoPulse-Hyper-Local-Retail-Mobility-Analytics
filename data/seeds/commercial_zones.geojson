@@ -1,0 +1,143 @@
+{
+  "type": "FeatureCollection",
+  "name": "sf_commercial_zones",
+  "crs": {
+    "type": "name",
+    "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZN-001",
+        "zone_code": "C-3-R",
+        "zone_name": "Downtown Retail & 5th Street Corridor",
+        "zoning_category": "Commercial Retail"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.4130, 37.7790],
+          [-122.4010, 37.7790],
+          [-122.4010, 37.7880],
+          [-122.4130, 37.7880],
+          [-122.4130, 37.7790]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZN-002",
+        "zone_code": "C-3-O",
+        "zone_name": "Financial District & Embarcadero Core",
+        "zoning_category": "Commercial Office"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.4080, 37.7880],
+          [-122.3900, 37.7880],
+          [-122.3900, 37.7985],
+          [-122.4080, 37.7985],
+          [-122.4080, 37.7880]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZN-003",
+        "zone_code": "MUO",
+        "zone_name": "SoMa Mixed-Use Innovation Corridor",
+        "zoning_category": "Mixed-Use Commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.4120, 37.7670],
+          [-122.3950, 37.7670],
+          [-122.3950, 37.7790],
+          [-122.4120, 37.7790],
+          [-122.4120, 37.7670]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZN-004",
+        "zone_code": "NCT-3",
+        "zone_name": "Hayes Valley & Civic Center Transit",
+        "zoning_category": "Neighborhood Commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.4290, 37.7720],
+          [-122.4140, 37.7720],
+          [-122.4140, 37.7830],
+          [-122.4290, 37.7830],
+          [-122.4290, 37.7720]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZN-005",
+        "zone_code": "NCT",
+        "zone_name": "Mission Valencia Commercial Strip",
+        "zoning_category": "Neighborhood Commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.4260, 37.7540],
+          [-122.4160, 37.7540],
+          [-122.4160, 37.7670],
+          [-122.4260, 37.7670],
+          [-122.4260, 37.7540]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZN-006",
+        "zone_code": "NC-3",
+        "zone_name": "Marina & North Beach Retail",
+        "zoning_category": "Neighborhood Commercial"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.4450, 37.7960],
+          [-122.4040, 37.7960],
+          [-122.4040, 37.8050],
+          [-122.4450, 37.8050],
+          [-122.4450, 37.7960]
+        ]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "zone_id": "ZN-007",
+        "zone_code": "PDR-1",
+        "zone_name": "Potrero Hill & Dogpatch Waterfront",
+        "zoning_category": "Mixed Industrial Retail"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [-122.4030, 37.7550],
+          [-122.3850, 37.7550],
+          [-122.3850, 37.7670],
+          [-122.4030, 37.7670],
+          [-122.4030, 37.7550]
+        ]]
+      }
+    }
+  ]
+}

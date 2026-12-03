@@ -1,0 +1,13 @@
+store_id,store_name,street_address,neighborhood,status,latitude,longitude,opening_hour,closing_hour,catchment_radius_m
+STR-001,Store A - Market Flagship,825 Market St,Union Square,existing,37.7845,-122.4075,6,21,500
+STR-002,Store B - 5th Street Candidate,245 5th St,SoMa North,proposed,37.7822,-122.4052,6,21,500
+STR-003,Embarcadero Ferry Roastery,1 Ferry Plaza,Embarcadero,existing,37.7955,-122.3937,6,20,500
+STR-004,Financial District Tower,555 California St,Financial District,existing,37.7924,-122.4038,6,19,500
+STR-005,Hayes Valley Espresso,412 Octavia St,Hayes Valley,existing,37.7765,-122.4242,7,21,500
+STR-006,Mission Valencia Cafe,780 Valencia St,Mission District,existing,37.7604,-122.4216,7,22,500
+STR-007,SoMa Tech Hub Candidate,650 Townsend St,SoMa South,proposed,37.7712,-122.4028,7,20,500
+STR-008,Civic Center Plaza,120 Grove St,Civic Center,existing,37.7782,-122.4178,6,20,500
+STR-009,Marina Chestnut Corner,2180 Chestnut St,Marina,existing,37.8002,-122.4392,7,21,500
+STR-010,Potrero Hill Candidate,1450 18th St,Potrero Hill,proposed,37.7625,-122.3978,7,21,500
+STR-011,North Beach Columbus,1510 Grant Ave,North Beach,existing,37.8008,-122.4094,7,22,500
+STR-012,Dogpatch Pier Candidate,2300 3rd St,Dogpatch,proposed,37.7601,-122.3886,7,20,500
