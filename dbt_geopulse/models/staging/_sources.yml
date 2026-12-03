@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: geopulse_raw
+    description: "Raw geospatial tables loaded in Week 1 and Week 2 catchment intersections."
+    schema: raw
+    tables:
+      - name: mobile_pings
+        description: "Anonymized mobile GPS pings (DeviceID, Lat, Long, Timestamp)."
+      - name: stores
+        description: "Existing coffee chain locations and proposed expansion sites."
+      - name: commercial_zones
+        description: "City commercial zoning polygons."
+      - name: catchment_hits
+        description: "Week 2 spatial join output of pings intersecting 500m store catchment polygons."

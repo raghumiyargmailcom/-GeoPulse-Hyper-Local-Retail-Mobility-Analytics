@@ -1,0 +1,21 @@
+geopulse:
+  target: local_duckdb
+  outputs:
+    local_duckdb:
+      type: duckdb
+      path: "../data/warehouse/geopulse.duckdb"
+      schema: analytics
+      extensions:
+        - spatial
+      threads: 4
+
+    snowflake_prod:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'GEOPULSE_ROLE') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'GEOPULSE_DB') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'GEOPULSE_WH') }}"
+      schema: "{{ env_var('SNOWFLAKE_ANALYTICS_SCHEMA', 'ANALYTICS') }}"
+      threads: 4
