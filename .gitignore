@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & credentials
+.env
+profiles.yml
+!dbt_geopulse/profiles.yml.example
+
+# Large generated datasets & local warehouse binaries
+data/raw/*.parquet
+data/raw/*.csv
+data/processed/*.parquet
+data/processed/*.csv
+data/warehouse/*.duckdb
+data/warehouse/*.duckdb.wal
+
+# dbt artifacts
+dbt_geopulse/target/
+dbt_geopulse/dbt_packages/
+dbt_geopulse/logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "geopulse"
+version = "0.2.0"
+description = "GeoPulse: Hyper-Local Retail Mobility Analytics (Snowflake, Sedona/PySpark, dbt, Kepler.gl)"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=18.0",
+    "duckdb>=1.2",
+    "PyYAML>=6.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+spark = [
+    "pyspark>=3.5,<4.0",
+    "apache-sedona>=1.6",
+    "shapely>=2.0",
+]
+dbt = [
+    "dbt-core>=1.9",
+    "dbt-duckdb>=1.9",
+    "dbt-snowflake>=1.9",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

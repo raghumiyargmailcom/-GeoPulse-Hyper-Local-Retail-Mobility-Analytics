@@ -1,0 +1,31 @@
+project:
+  name: geopulse
+  city: "San Francisco Metro Core"
+  timezone: "America/Los_Angeles"
+  crs_storage: "EPSG:4326"
+  crs_metric: "EPSG:32610" # UTM Zone 10N for accurate meter-level buffers
+
+synthesis:
+  seed: 42
+  total_pings: 1000000
+  sample_pings: 10000
+  unique_devices: 45000
+  start_date: "2026-11-01"
+  num_days: 7
+  bounding_box:
+    min_lat: 37.7450
+    max_lat: 37.8050
+    min_lon: -122.4550
+    max_lon: -122.3850
+  output_parquet: "data/raw/mobile_pings.parquet"
+  output_csv_sample: "data/sample/mobile_pings_sample.csv"
+
+spatial:
+  catchment_radius_meters: 500.0
+  output_catchments_geojson: "data/processed/store_catchments_500m.geojson"
+  output_hits_parquet: "data/processed/catchment_hits.parquet"
+
+warehouse:
+  duckdb_path: "data/warehouse/geopulse.duckdb"
+  stores_seed: "data/seeds/stores.csv"
+  zones_seed: "data/seeds/commercial_zones.geojson"
