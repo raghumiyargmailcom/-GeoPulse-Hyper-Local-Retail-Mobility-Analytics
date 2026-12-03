@@ -3,7 +3,7 @@ geopulse:
   outputs:
     local_duckdb:
       type: duckdb
-      path: "../data/warehouse/geopulse.duckdb"
+      path: "{{ env_var('GEOPULSE_DUCKDB_PATH', 'data/warehouse/geopulse.duckdb') }}"
       schema: analytics
       extensions:
         - spatial

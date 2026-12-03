@@ -44,6 +44,7 @@ def run_local_catchment_join(
     try:
         con.execute("INSTALL spatial;")
         con.execute("LOAD spatial;")
+        con.execute("SET geometry_always_xy = true;")
 
         # Materialize 500m catchment polygons using UTM Zone 10N metric projection
         con.execute(
