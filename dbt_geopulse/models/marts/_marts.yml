@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: mart_hourly_footfall
+    description: "Hourly unique visitor footfall traffic aggregated per store catchment."
+    columns:
+      - name: store_id
+        tests:
+          - not_null
+      - name: ping_hour
+        tests:
+          - not_null
+      - name: unique_visitors
+        tests:
+          - not_null
+      - name: total_pings
+        tests:
+          - not_null
+      - name: daypart
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["morning_commute", "midday_lunch", "evening_peak", "off_peak"]

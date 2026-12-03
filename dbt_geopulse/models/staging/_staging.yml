@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_stores
+    description: "Cleaned store metadata including existing and proposed locations."
+    columns:
+      - name: store_id
+        tests:
+          - unique
+          - not_null
+      - name: store_status
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["existing", "proposed"]
+
+  - name: stg_raw_pings
+    description: "Validated raw mobile GPS pings."
+    columns:
+      - name: device_id
+        tests:
+          - not_null
+      - name: ping_timestamp
+        tests:
+          - not_null
+
+  - name: stg_catchment_hits
+    description: "Validated 500m store catchment spatial intersections."
+    columns:
+      - name: device_id
+        tests:
+          - not_null
+      - name: store_id
+        tests:
+          - not_null
+      - name: ping_hour
+        tests:
+          - not_null
