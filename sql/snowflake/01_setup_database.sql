@@ -1,0 +1,32 @@
+-- Week 1: Snowflake Lakehouse Setup for GeoPulse
+-- Creates compute warehouse, database, schemas, file formats, and internal stage.
+
+CREATE WAREHOUSE IF NOT EXISTS GEOPULSE_WH
+    WAREHOUSE_SIZE = 'XSMALL'
+    AUTO_SUSPEND = 60
+    AUTO_RESUME = TRUE
+    COMMENT = 'Compute warehouse for GeoPulse spatial ETL and dbt modeling';
+
+CREATE DATABASE IF NOT EXISTS GEOPULSE_DB
+    COMMENT = 'GeoPulse Hyper-Local Retail Mobility Lakehouse';
+
+CREATE SCHEMA IF NOT EXISTS GEOPULSE_DB.RAW;
+CREATE SCHEMA IF NOT EXISTS GEOPULSE_DB.ANALYTICS;
+
+USE DATABASE GEOPULSE_DB;
+USE SCHEMA RAW;
+
+CREATE OR REPLACE FILE FORMAT FF_PARQUET_PINGS
+    TYPE = PARQUET
+    COMPRESSION = SNAPPY;
+
+CREATE OR REPLACE FILE FORMAT FF_CSV_STORES
+    TYPE = CSV
+    FIELD_DELIMITER = ','
+    SKIP_HEADER = 1
+    FIELD_OPTIONALLY_ENCLOSED_BY = '"'
+    TRIM_SPACE = TRUE;
+
+CREATE OR REPLACE STAGE GEOPULSE_RAW_STAGE
+    FILE_FORMAT = FF_PARQUET_PINGS
+    COMMENT = 'Internal stage for GeoPulse raw GPS pings, store seeds, and GeoJSON zones';
