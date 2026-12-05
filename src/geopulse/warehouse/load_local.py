@@ -104,6 +104,53 @@ def load_local_warehouse(
         con.close()
 
 
+def get_warehouse_summary(
+    duckdb_path: Path | None = None,
+    config: GeoPulseConfig | None = None,
+) -> dict[str, object]:
+    """Return spatial warehouse row counts, store status breakdown, and time span."""
+    cfg = config or load_config()
+    db_path = duckdb_path or cfg.path(cfg.raw["warehouse"]["duckdb_path"])
+    if not db_path.exists():
+        raise FileNotFoundError(f"Warehouse database not found at {db_path}")
+
+    con = duckdb.connect(str(db_path), read_only=True)
+    try:
+        ping_stats = con.execute(
+            """
+            SELECT
+                COUNT(*) AS total_pings,
+                COUNT(DISTINCT device_id) AS unique_devices,
+                MIN(ping_timestamp) AS min_timestamp,
+                MAX(ping_timestamp) AS max_timestamp
+            FROM raw.mobile_pings;
+            """
+        ).fetchone()
+        store_stats = con.execute(
+            """
+            SELECT
+                COUNT(*) AS total_stores,
+                SUM(CASE WHEN LOWER(status) = 'existing' THEN 1 ELSE 0 END) AS existing_stores,
+                SUM(CASE WHEN LOWER(status) = 'proposed' THEN 1 ELSE 0 END) AS proposed_stores
+            FROM raw.stores;
+            """
+        ).fetchone()
+        zones_count = int(con.execute("SELECT COUNT(*) FROM raw.commercial_zones").fetchone()[0])
+
+        return {
+            "total_pings": int(ping_stats[0]),
+            "unique_devices": int(ping_stats[1]),
+            "min_timestamp": str(ping_stats[2]),
+            "max_timestamp": str(ping_stats[3]),
+            "total_stores": int(store_stats[0]),
+            "existing_stores": int(store_stats[1]),
+            "proposed_stores": int(store_stats[2]),
+            "commercial_zones": zones_count,
+        }
+    finally:
+        con.close()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Load raw GeoPulse datasets into local DuckDB spatial warehouse.")
     parser.add_argument("--pings-parquet", type=Path, default=None, help="Path to raw mobile_pings.parquet.")

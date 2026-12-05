@@ -11,7 +11,7 @@ import pyarrow.parquet as pq
 from geopulse.config import load_config
 from geopulse.spatial.local_catchment_join import run_local_catchment_join
 from geopulse.synthesis.generate_pings import generate_mobile_pings
-from geopulse.warehouse.load_local import load_local_warehouse
+from geopulse.warehouse.load_local import get_warehouse_summary, load_local_warehouse
 
 
 def test_synthesis_generates_expected_schema_and_bounds(tmp_path: Path) -> None:
@@ -58,6 +58,12 @@ def test_warehouse_load_and_500m_catchment_spatial_join(tmp_path: Path) -> None:
     assert load_counts["mobile_pings"] == 15000
     assert load_counts["stores"] == 12
     assert load_counts["commercial_zones"] == 7
+
+    summary = get_warehouse_summary(duckdb_path=db_path, config=cfg)
+    assert summary["total_pings"] == 15000
+    assert summary["existing_stores"] == 8
+    assert summary["proposed_stores"] == 4
+    assert summary["commercial_zones"] == 7
 
     join_result = run_local_catchment_join(
         duckdb_path=db_path,
