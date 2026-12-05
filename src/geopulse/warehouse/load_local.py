@@ -38,6 +38,7 @@ def load_local_warehouse(
     try:
         con.execute("INSTALL spatial;")
         con.execute("LOAD spatial;")
+        con.execute("SET geometry_always_xy = true;")
         con.execute("CREATE SCHEMA IF NOT EXISTS raw;")
         con.execute("CREATE SCHEMA IF NOT EXISTS analytics;")
 
