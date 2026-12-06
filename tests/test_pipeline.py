@@ -9,6 +9,7 @@ import duckdb
 import pyarrow.parquet as pq
 
 from geopulse.config import load_config
+from geopulse.spatial.audit import run_spatial_audit
 from geopulse.spatial.local_catchment_join import run_local_catchment_join
 from geopulse.synthesis.generate_pings import generate_mobile_pings
 from geopulse.warehouse.load_local import get_warehouse_summary, load_local_warehouse
@@ -84,3 +85,9 @@ def test_warehouse_load_and_500m_catchment_spatial_join(tmp_path: Path) -> None:
         assert max_dist <= 510.0  # 500m UTM buffer vs geodesic sphere tolerance
     finally:
         con.close()
+
+    audit = run_spatial_audit(duckdb_path=db_path, config=cfg)
+    assert audit["raw_pings"] == 15000
+    assert audit["catchment_hits"] > 0
+    assert audit["shared_a_b_devices"] > 0
+    assert len(audit["store_dayparts"]) > 0
