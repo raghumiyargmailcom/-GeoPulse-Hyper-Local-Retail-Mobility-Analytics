@@ -21,3 +21,20 @@ models:
           - accepted_values:
               arguments:
                 values: ["morning_commute", "midday_lunch", "evening_peak", "off_peak"]
+
+  - name: mart_store_cannibalization
+    description: "Pairwise store cannibalization rates tracking unique DeviceIDs visiting multiple stores."
+    columns:
+      - name: store_pair_id
+        tests:
+          - unique
+          - not_null
+      - name: existing_store_id
+        tests:
+          - not_null
+      - name: overlapping_store_id
+        tests:
+          - not_null
+      - name: cannibalization_rate_pct
+        tests:
+          - not_null
